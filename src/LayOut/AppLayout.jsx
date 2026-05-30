@@ -1,14 +1,13 @@
-import React, { useState,useMemo } from 'react'; // Add useState import
+import React, { useState } from 'react';
 import Header from "./Header";
 import NavBar from "./NavBar";
 import Footer from "./Footer.jsx";
-import { Outlet, useMatches } from "react-router";
-import { Box, Typography } from '@mui/material';
-import {menuWidth, HeaderHeight, FooterHeight, FooterBgColor, HeaderBgColor} from "../theme_params.jsx";
+import { Outlet } from "react-router";
+import { Box } from '@mui/material';
+import {menuWidth, HeaderHeight, FooterHeight, HeaderBgColor} from "../theme_params.jsx";
 
 function AppLayout() {
     const [mobileOpen, setMobileOpen] = useState(false);
-    const matches = useMatches();
 
     const handleDrawerToggle = () => {
         setMobileOpen(!mobileOpen);
