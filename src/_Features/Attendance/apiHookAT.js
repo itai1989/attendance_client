@@ -1,11 +1,16 @@
-import {useMutation, useQuery} from "@tanstack/react-query";
+import {useMutation, useQuery, useQueryClient} from "@tanstack/react-query";
 import {CheckIn, CheckOut, GetReport} from "./apiAT.js";
 
 function useCheckIn() {
+    const queryClient = useQueryClient();
+
     const {isLoading: isCheckingIn, mutate: checkIn, isSuccess, isError, error, reset} = useMutation({
         mutationFn: CheckIn,
         onError: async (err) => {
             console.log("err", err);
+        },
+        onSuccess: () => {
+            queryClient.invalidateQueries({queryKey: ['attendanceReport']});
         },
     });
 
@@ -13,10 +18,15 @@ function useCheckIn() {
 }
 
 function useCheckOut() {
+    const queryClient = useQueryClient();
+
     const {isLoading: isCheckingOut, mutate: checkOut, isSuccess, isError, error, reset} = useMutation({
         mutationFn: CheckOut,
         onError: async (err) => {
             console.log("err", err);
+        },
+        onSuccess: () => {
+            queryClient.invalidateQueries({queryKey: ['attendanceReport']});
         },
     });
 
@@ -28,8 +38,9 @@ function useGetReport(tz, year, month, enabled) {
         queryKey: ['attendanceReport', tz, year, month],
         queryFn: () => GetReport(tz, year, month),
         enabled: enabled && !!tz && !!year && !!month,
-        staleTime: 5 * 60 * 1000,
+        staleTime: 0,
         gcTime: 5 * 60 * 1000,
+        refetchOnMount: 'always',
         retry: (failureCount) => failureCount < 3,
     });
     return query;

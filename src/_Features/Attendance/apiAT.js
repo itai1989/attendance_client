@@ -1,6 +1,22 @@
 import {backURL} from "../../vars.jsx";
 const section = "AT";
 
+async function parseResponse(response) {
+    const text = await response.text();
+    let data = {};
+    if (text) {
+        try {
+            data = JSON.parse(text);
+        } catch {
+            throw new Error('תגובת שרת לא תקינה');
+        }
+    }
+    if (!response.ok) {
+        throw new Error(data.message || `HTTP error! status: ${response.status}`);
+    }
+    return data;
+}
+
 async function CheckIn(formData) {
     let url = `${backURL}/${section}/CheckIn`;
     console.log(url);
@@ -15,12 +31,7 @@ async function CheckIn(formData) {
         credentials: 'include'
     });
 
-    const data = await response.json();
-    if (!response.ok) {
-        throw new Error(data.message || `HTTP error! status: ${response.status}`);
-    }
-
-    return data;
+    return parseResponse(response);
 }
 
 async function CheckOut(formData) {
@@ -37,12 +48,7 @@ async function CheckOut(formData) {
         credentials: 'include'
     });
 
-    const data = await response.json();
-    if (!response.ok) {
-        throw new Error(data.message || `HTTP error! status: ${response.status}`);
-    }
-
-    return data;
+    return parseResponse(response);
 }
 
 async function GetReport(tz, year, month) {
@@ -56,11 +62,7 @@ async function GetReport(tz, year, month) {
         credentials: 'include'
     });
 
-    if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`);
-    }
-
-    return response.json();
+    return parseResponse(response);
 }
 
 export {
