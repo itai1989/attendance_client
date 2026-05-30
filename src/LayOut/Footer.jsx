@@ -19,7 +19,7 @@ function Footer() {
             }}
         >
             <Typography variant="body2" >
-                &copy; {new Date().getFullYear()} Amir Dagan
+                &copy; {new Date().getFullYear()} איתי תורגמן
             </Typography>
         </Paper>
     );
