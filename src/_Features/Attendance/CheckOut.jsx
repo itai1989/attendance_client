@@ -10,6 +10,7 @@ function CheckOut() {
 
     const handleChange = (e) => {
         const {name, value} = e.target;
+        reset();
         setFormData(prevData => ({
             ...prevData,
             [name]: value.replace(/\D/g, '').slice(0, 9),
@@ -31,8 +32,11 @@ function CheckOut() {
                 רישום יציאה
             </Typography>
 
-            {isSuccess && <Alert severity="success" sx={{mb: 2}}>יציאה נרשמה בהצלחה</Alert>}
+            {isSuccess && !isError && <Alert severity="success" sx={{mb: 2}}>יציאה נרשמה בהצלחה</Alert>}
             {isError && <Alert severity="error" sx={{mb: 2}}>{error.message}</Alert>}
+            <Typography variant="body2" color="text.secondary" sx={{textAlign: 'center', mb: 2}}>
+                יש לרשום יציאה רק אחרי כניסה פתוחה לאותה תעודת זהות.
+            </Typography>
 
             <form onSubmit={handleSubmit}>
                 <Box sx={{display: 'flex', flexDirection: 'column', gap: 2, maxWidth: 400, mx: 'auto'}}>

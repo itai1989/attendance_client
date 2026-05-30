@@ -41,17 +41,17 @@ function ReportList() {
     const [month, setMonth] = useState(now.getMonth() + 1);
     const [searchEnabled, setSearchEnabled] = useState(false);
 
-    const {data: {list: reportArr} = {}, isLoading, isError, error} = useGetReport(
+    const {data: {list: reportArr} = {}, isLoading, isError, error, refetch} = useGetReport(
         tz, year, month, searchEnabled
     );
 
     const handleSearch = (e) => {
         e.preventDefault();
         setSearchEnabled(true);
+        if (searchEnabled) {
+            refetch();
+        }
     };
-
-    if (searchEnabled && isLoading) return <p>Loading...</p>;
-    if (searchEnabled && isError) return <p>Error: {error.message}</p>;
 
     return (
         <>
@@ -109,11 +109,17 @@ function ReportList() {
                 </Button>
             </Box>
 
-            {searchEnabled && reportArr && reportArr.length === 0 && (
+            {searchEnabled && isLoading && (
+                <Typography sx={{textAlign: 'center'}}>טוען...</Typography>
+            )}
+            {searchEnabled && isError && (
+                <Alert severity="error">שגיאה: {error.message}</Alert>
+            )}
+            {searchEnabled && !isLoading && !isError && reportArr && reportArr.length === 0 && (
                 <Alert severity="info">לא נמצאו רשומות לחודש זה</Alert>
             )}
 
-            {searchEnabled && reportArr && reportArr.length > 0 && (
+            {searchEnabled && !isLoading && !isError && reportArr && reportArr.length > 0 && (
                 <Table>
                     <TableHead>
                         <TableRow>

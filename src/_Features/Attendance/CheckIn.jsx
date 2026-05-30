@@ -10,6 +10,7 @@ function CheckIn() {
 
     const handleChange = (e) => {
         const {name, value} = e.target;
+        reset();
         setFormData(prevData => ({
             ...prevData,
             [name]: value.replace(/\D/g, '').slice(0, 9),
@@ -31,7 +32,7 @@ function CheckIn() {
                 רישום כניסה
             </Typography>
 
-            {isSuccess && <Alert severity="success" sx={{mb: 2}}>כניסה נרשמה בהצלחה</Alert>}
+            {isSuccess && !isError && <Alert severity="success" sx={{mb: 2}}>כניסה נרשמה בהצלחה</Alert>}
             {isError && <Alert severity="error" sx={{mb: 2}}>{error.message}</Alert>}
 
             <form onSubmit={handleSubmit}>
